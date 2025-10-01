@@ -1,12 +1,9 @@
-# actor.py
+import os
 import requests
 
-API_KEY = "a764bd10bb74ae7a091f31ad3e583c73"  # put your real key here
+API_KEY = os.getenv("WEATHER_API_KEY")
 
 def get_weather(city: str) -> str:
-    """
-    Fetches current weather from OpenWeatherMap API.
-    """
     try:
         url = f"http://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}&units=metric"
         resp = requests.get(url).json()

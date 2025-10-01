@@ -1,4 +1,3 @@
-# reasoner.py
 import os
 import google.generativeai as genai
 from sklearn.feature_extraction.text import TfidfVectorizer
@@ -20,7 +19,7 @@ class LocalReasoner:
 # Gemini API wrapper
 class GeminiReasoner:
     def __init__(self):
-        api_key = os.environ.get("AIzaSyDsmSjagAQOCtCIRGTFqYt8NOkbHFqxW44")
+        api_key = os.environ.get("GEMINI_API_KEY")  # ✅ secure access
         if api_key:
             genai.configure(api_key=api_key)
             self.available = True
@@ -34,7 +33,10 @@ class GeminiReasoner:
     def reason(self, query, context=""):
         if self.available:
             try:
-                response = genai.generate_text(model="gemini-prototype", prompt=f"Context: {context}\nQuestion: {query}")
+                response = genai.generate_text(
+                    model="gemini-prototype",
+                    prompt=f"Context: {context}\nQuestion: {query}"
+                )
                 return response.text
             except Exception as e:
                 return f"Error using Gemini API: {e}"
