@@ -1,3 +1,8 @@
+video presentation link - https://drive.google.com/file/d/17HgIEb3fNmiJNmFYtgT3tNjNRvtgovCw/view?usp=sharing 
+
+
+
+
 # Mini Agentic Pipeline – Weather & City Info
 
 A simple AI-powered agentic pipeline that:  
